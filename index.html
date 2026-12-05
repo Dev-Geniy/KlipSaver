@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KlipSaver — скачать видео из TikTok, YouTube, Instagram бесплатно</title>
+  <meta name="description" content="KlipSaver — бесплатная программа для Windows и Linux: видео из TikTok, YouTube, Instagram и других площадок в полном доступном качестве, звук в MP3.">
+  <link rel="canonical" href="https://dev-geniy.github.io/KlipSaver/">
+  <meta name="author" content="Chernov Agency">
+  <meta property="og:title" content="KlipSaver — видео по ссылке бесплатно">
+  <meta property="og:image" content="https://dev-geniy.github.io/KlipSaver/icons/og-image.png">
+  <meta property="og:url" content="https://dev-geniy.github.io/KlipSaver/">
+  <meta name="theme-color" content="#4b3df5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="author" href="https://chernov.men/">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="landing/" id="logo"><img src="icons/icon-192.png" alt="" width="28" height="28"><span>Klip<em>Saver</em></span></a>
+  <span class="grow"></span>
+  <button class="chip" id="btnTheme" type="button">Тема</button>
+  <button class="chip" id="btnDonate" type="button">♥ Поддержать</button>
+  <a class="chip web" href="landing/">О проекте</a>
+</header>
+<main>
+  <h1>Вставьте ссылку на <em>видео</em></h1>
+  <p class="muted">TikTok, YouTube, Instagram и другие площадки. Бесплатно.</p>
+  <form id="form" novalidate>
+    <div class="url">
+      <input id="url" type="text" inputmode="url" placeholder="https://…" aria-label="Ссылка на видео" autocomplete="off" spellcheck="false">
+      <button class="chip" type="button" id="btnPaste">Вставить</button>
+    </div>
+    <div class="options">
+      <label>Качество
+        <select id="quality">
+          <option value="max">Максимальное</option><option value="2160">до 4K</option><option value="1080">до 1080p</option>
+          <option value="720">до 720p</option><option value="480">до 480p</option><option value="audio">Только звук (MP3)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="compat" checked> MP4, по возможности H.264</label>
+    </div>
+    <button class="primary" id="go" type="submit">Скачать</button>
+  </form>
+  <p id="status" role="status"></p>
+  <progress id="bar" max="100" value="0" hidden></progress>
+  <div class="row">
+    <button class="chip" type="button" id="btnCancel" hidden>Отменить</button>
+    <button class="chip" type="button" id="btnShow" hidden>Показать файл</button>
+  </div>
+  <section class="web card">
+    <b>Скачивание делает программа на вашем компьютере</b>
+    <p class="muted">Браузер сам не может забрать видео с этих площадок. Установите KlipSaver один раз, и кнопка «Скачать» будет открывать ссылку в нём.</p>
+    <a class="primary" href="landing/#download">Скачать программу для ПК</a>
+  </section>
+  <section class="desktop card" hidden>
+    <p class="muted">Папка: <code id="folder"></code></p>
+    <div class="row"><button class="chip" type="button" id="btnFolder">Изменить папку</button><button class="chip" type="button" id="btnEngine">Обновить движок</button><button class="chip" type="button" id="btnUpdate" hidden></button></div>
+  </section>
+  <p class="muted small">Скачивайте только свои видео или те, на которые у вас есть разрешение. Соблюдайте авторские права и правила площадок.</p>
+  <p class="dev"><a href="https://chernov.men/" target="_blank" rel="noopener author"><span>Разработчик</span><img src="icons/chernov.png" alt="" width="22" height="22"><b>Chernov Agency</b></a> <span id="ver" class="muted"></span></p>
+</main>
+<dialog id="welcome" aria-label="Добро пожаловать">
+  <div class="w-hero"><span class="w-free">100% бесплатно</span><h2>KlipSaver: видео по ссылке</h2><p>TikTok, YouTube, Instagram и другие. Максимальное доступное качество, без подписок и регистрации.</p></div>
+  <div class="content">
+    <ul class="perks">
+      <li><b>Без водяных знаков</b>Для TikTok берётся чистая версия, если площадка её отдаёт</li>
+      <li><b>Полное качество</b>До 4K и выше, если оно есть в оригинале</li>
+      <li><b>Только звук</b>Сохранение в MP3</li>
+      <li><b>Всё у вас</b>Файлы качаются прямо на ваш компьютер</li>
+    </ul>
+    <p class="small muted">KlipSaver работает бесплатно и без ограничений. Если он пригодился, поддержите развитие донатом, по желанию:</p>
+    <div id="wallets"></div>
+    <p class="dev"><a href="https://chernov.men/" target="_blank" rel="noopener author"><span>Разработчик</span><img src="icons/chernov.png" alt="" width="22" height="22"><b>Chernov Agency</b></a></p>
+  </div>
+  <form method="dialog" class="foot"><a class="chip web" href="landing/#download">Программа для ПК</a><span class="grow"></span><button class="primary">Начать работу</button></form>
+</dialog>
+<script src="js/version.js"></script>
+<script src="js/config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
