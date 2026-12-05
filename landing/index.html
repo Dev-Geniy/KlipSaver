@@ -29,6 +29,7 @@
     details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}
     code{overflow-wrap:anywhere}
     footer{border-top:1px solid var(--line);padding:28px 0;font-size:15px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+    footer .rel{color:var(--slate);font-size:13px}
     .dev{display:inline-flex;gap:8px;align-items:center;color:var(--text);text-decoration:none}
   </style>
 </head>
@@ -41,7 +42,7 @@
 <div class="wrap hero">
   <h1>Видео по ссылке — <em>себе на компьютер</em></h1>
   <p>TikTok, YouTube, Instagram и другие площадки. Максимальное доступное качество, звук в MP3. Полностью бесплатно, без регистрации.</p>
-  <a class="btn main" href="#download">Скачать KlipSaver</a><a class="btn" href="../">Открыть сервис</a>
+  <a class="btn main" href="../">Открыть сервис</a><a class="btn" href="#how">Как это работает</a>
 </div>
 <section class="mist" id="how"><div class="wrap">
   <h2>Три шага</h2>
@@ -62,16 +63,11 @@
     <div class="card"><h3>Бесплатно</h3><p>Без подписок, лимитов и рекламы. Проект живёт на донатах.</p></div>
   </div>
 </div></section>
-<section class="mist" id="download"><div class="wrap">
-  <h2>Скачать для ПК</h2>
-  <a class="btn main" data-os="exe" href="https://github.com/Dev-Geniy/KlipSaver/releases/latest">Windows (.exe)</a>
-  <a class="btn" data-os="AppImage" href="https://github.com/Dev-Geniy/KlipSaver/releases/latest">Linux (AppImage)</a>
-  <p>Установщик не подписан сертификатом, поэтому Windows может показать SmartScreen: «Подробнее» → «Выполнить в любом случае». Для macOS и телефонов версии пока нет.</p>
-</div></section>
 <section id="faq"><div class="wrap">
   <h2>Вопросы</h2>
   <details><summary>Это правда бесплатно?</summary><p>Да. Скачивание идёт на вашем компьютере, платить за серверы не нужно.</p></details>
   <details><summary>Почему не скачивать прямо на сайте?</summary><p>Площадки не дают странице в браузере забирать файлы, поэтому нужна программа.</p></details>
+  <details><summary>Где взять программу для ПК?</summary><p>Сборки для Windows и Linux публикуются на странице релизов проекта на GitHub — ссылка внизу страницы. Установщик не подписан платным сертификатом, поэтому Windows может показать SmartScreen: «Подробнее» → «Выполнить в любом случае». Для macOS и телефонов версии пока нет.</p></details>
   <details><summary>Какие видео не скачаются?</summary><p>Закрытые, платные, защищённые DRM и требующие входа в аккаунт.</p></details>
   <details><summary>Можно ли скачивать чужие видео?</summary><p>Скачивайте свои ролики или те, на которые есть разрешение автора или свободная лицензия. Правила площадок могут запрещать скачивание.</p></details>
 </div></section>
@@ -83,7 +79,7 @@
 </div></section>
 </main>
 <footer><div class="wrap">
-  <span>KlipSaver — бесплатное скачивание видео по ссылке</span>
+  <span>KlipSaver — бесплатное скачивание видео по ссылке · <a class="rel" href="https://github.com/Dev-Geniy/KlipSaver/releases/latest" target="_blank" rel="noopener">Релизы на GitHub</a></span>
   <a class="dev" href="https://chernov.men/" target="_blank" rel="noopener author"><span>Разработчик</span><img src="../icons/chernov.png" alt="" width="28" height="28"><b>Chernov Agency</b></a>
 </div></footer>
 <script>
@@ -91,14 +87,6 @@
     var b = this, code = document.getElementById('wallet');
     navigator.clipboard.writeText(code.textContent).then(function () { b.textContent = 'Скопировано'; }, function () { getSelection().selectAllChildren(code); });
   };
-  // Прямые ссылки на файлы последнего релиза; если не вышло, остаётся страница релизов.
-  fetch('https://api.github.com/repos/Dev-Geniy/KlipSaver/releases/latest').then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
-    if (!rel) return;
-    document.querySelectorAll('[data-os]').forEach(function (a) {
-      var f = rel.assets.find(function (x) { return x.name.endsWith('.' + a.dataset.os); });
-      if (f) a.href = f.browser_download_url;
-    });
-  }).catch(function () {});
 </script>
 </body>
 </html>
